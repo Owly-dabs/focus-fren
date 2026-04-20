@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SMA Bot Settings</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 340px; padding: 20px;
+      font-family: system-ui, sans-serif;
+      background: #0d1f18; color: #e0e0e0;
+    }
+    h1 { font-size: 16px; margin-bottom: 16px; color: #fff; }
+    label { display: block; font-size: 12px; color: #888; margin-bottom: 4px; margin-top: 14px; }
+    input, textarea {
+      width: 100%; padding: 8px 10px;
+      background: #0a1f14; border: 1px solid #1f4d35; border-radius: 6px;
+      color: #fff; font-size: 13px;
+    }
+    textarea { resize: vertical; min-height: 80px; font-family: monospace; }
+    button {
+      margin-top: 18px; width: 100%; padding: 10px;
+      background: #e63946; border: none; border-radius: 8px;
+      color: #fff; font-size: 14px; font-weight: 600; cursor: pointer;
+    }
+    button:hover { background: #c1121f; }
+    #status { margin-top: 10px; font-size: 12px; color: #4caf50; text-align: center; min-height: 16px; }
+  </style>
+</head>
+<body>
+  <h1>SMA Bot Settings</h1>
+
+  <label>Buddy's Telegram Username</label>
+  <div style="display:flex; gap:8px; align-items:center;">
+    <input id="buddyUsername" type="text" placeholder="e.g. john_doe" style="flex:1;">
+    <button id="verifyBuddy" type="button" style="
+      margin:0; width:auto; padding:8px 14px; font-size:12px; background:#2a2a4a;
+    ">Verify</button>
+  </div>
+  <div id="buddyStatus" style="font-size:12px; margin-top:4px; min-height:14px;"></div>
+
+  <label>Backend URL</label>
+  <input id="backendUrl" type="text" placeholder="http://localhost:8080">
+
+  <label>Default Timer (minutes)</label>
+  <input id="timerMinutes" type="number" min="1" max="180" placeholder="5">
+
+  <label>Max Sessions Per Day <span style="color:#555">(0 = unlimited)</span></label>
+  <input id="maxSessionsPerDay" type="number" min="0" placeholder="0">
+
+  <label>Max Total Minutes Per Day <span style="color:#555">(0 = unlimited)</span></label>
+  <input id="maxDailyMinutes" type="number" min="0" placeholder="0">
+
+  <label>Blocked Social Media Sites (one per line)</label>
+  <textarea id="smSites"></textarea>
+
+  <div id="saveError" style="font-size:12px; color:#e63946; margin-top:10px; min-height:14px; text-align:center;"></div>
+
+  <button id="save">Save Settings</button>
+  <div id="status"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

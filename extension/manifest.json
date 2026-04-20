@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Social Media Accountability Bot",
+  "version": "1.0.0",
+  "description": "Holds you accountable for social media usage via your accountability buddy.",
+  "permissions": [
+    "tabs",
+    "webNavigation",
+    "storage",
+    "alarms",
+    "scripting"
+  ],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "SMA Bot Settings"
+  }
+}
